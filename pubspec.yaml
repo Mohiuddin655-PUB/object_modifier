@@ -1,7 +1,7 @@
-name: jsoner
-description: "A lightweight JSON utility package for Dart with helpers like isJson and powerful deep merge via normalize."
+name: object_modifier
+description: "A lightweight Dart library for merging, normalizing, and handling complex JSON structures effortlessly."
 version: 1.0.0
-homepage:
+repository: https://github.com/Mohiuddin655-PUB/object_modifier
 
 environment:
   sdk: ^3.0.0

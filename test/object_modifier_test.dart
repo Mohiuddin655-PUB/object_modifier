@@ -1,13 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:jsoner/jsoner.dart';
+import 'package:object_modifier/object_modifier.dart';
 
 void main() {
-  group('Jsoner', () {
+  group('ObjectModifier', () {
     test('merge two maps', () {
       final a = {'name': 'Alice', 'age': 25};
       final b = {'age': 24, 'city': 'Paris'};
 
-      final merged = Jsoner.mergeMap(a, b);
+      final merged = ObjectModifier.mergeMap(a, b);
       expect(merged, {'name': 'Alice', 'age': 25, 'city': 'Paris'});
     });
 
@@ -21,7 +21,7 @@ void main() {
         {'id': 3, 'name': 'Charlie'},
       ];
 
-      final merged = Jsoner.mergeList(a, b);
+      final merged = ObjectModifier.mergeList(a, b);
 
       expect(
         merged,
@@ -37,7 +37,7 @@ void main() {
       final a = {'value': DateTime(2024, 1, 1)};
       final b = {'value': '2023-01-01'};
 
-      final merged = Jsoner.mergeMap(a, b, (a, b) {
+      final merged = ObjectModifier.mergeMap(a, b, (a, b) {
         if (a is DateTime) return a.toIso8601String();
         return a ?? b;
       });

@@ -1,6 +1,6 @@
 typedef NonEncodableObjectNormalizer = Object? Function(Object? a, Object? b);
 
-abstract final class Jsoner {
+abstract final class ObjectModifier {
   static List _mergeLists(
     List b,
     List a,

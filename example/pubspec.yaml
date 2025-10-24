@@ -10,5 +10,5 @@ dependencies:
   flutter:
     sdk: flutter
 
-  jsoner:
+  object_modifier:
     path: ../

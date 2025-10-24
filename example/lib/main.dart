@@ -1,11 +1,11 @@
-import 'package:jsoner/jsoner.dart';
+import 'package:object_modifier/object_modifier.dart';
 
 void main() {
   // Example 1: Merge two simple maps
   final a = {'name': 'Alice', 'age': 25};
   final b = {'age': 24, 'city': 'Paris'};
 
-  final mergedMap = Jsoner.mergeMap(a, b);
+  final mergedMap = ObjectModifier.mergeMap(a, b);
   print('Merged Map: $mergedMap');
   // Output: {name: Alice, age: 25, city: Paris}
 
@@ -19,7 +19,7 @@ void main() {
     {'id': 3, 'name': 'Charlie'},
   ];
 
-  final mergedList = Jsoner.mergeList(listA, listB);
+  final mergedList = ObjectModifier.mergeList(listA, listB);
   print('Merged List: $mergedList');
   // Output (order may vary):
   // [
@@ -32,7 +32,7 @@ void main() {
   final x = {'created': DateTime(2025, 1, 1)};
   final y = {'created': 'old'};
 
-  final normalized = Jsoner.mergeMap(x, y, (a, b) {
+  final normalized = ObjectModifier.mergeMap(x, y, (a, b) {
     if (a is DateTime) return a.toIso8601String();
     return a ?? b;
   });

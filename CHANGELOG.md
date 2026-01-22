@@ -1,3 +1,7 @@
+## 1.0.1
+
+- Enhanced code
+
 ## 1.0.0
 
 - 🔄 Merge two JSON Map objects recursively.

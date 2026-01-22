@@ -1,6 +1,6 @@
 name: object_modifier
 description: "A lightweight Dart library for merging, normalizing, and handling complex JSON structures effortlessly."
-version: 1.0.0
+version: 1.0.1
 repository: https://github.com/Mohiuddin655-PUB/object_modifier
 
 environment:

@@ -6,9 +6,22 @@ abstract final class ObjectModifier {
     List a,
     NonEncodableObjectNormalizer? normalizer,
   ) {
-    if (b.isEmpty || a.isEmpty || b.first is! Map || a.first is! Map) return a;
+    if (a.isEmpty) return b;
+    if (b.isEmpty) return a;
 
-    final allKeys = {...(b.first as Map).keys, ...a.first.keys}.toList();
+    final aFirst = a.first;
+    final bFirst = b.first;
+
+    if (a.every((e) => e.runtimeType == aFirst.runtimeType) &&
+        b.every((e) => e.runtimeType == bFirst.runtimeType) &&
+        (aFirst is String || aFirst is num || aFirst is bool)) {
+      return {...b, ...a}.toList();
+    }
+
+    if (aFirst is! Map || bFirst is! Map) return a;
+
+    final allKeys = {...bFirst.keys, ...aFirst.keys}.toList();
+
     final possibleKeys = allKeys.where((k) {
       final bHasUnique = b.map((e) => e[k]).toSet().length == b.length;
       final aHasValues = a.any((e) => e[k] != null);
@@ -23,6 +36,7 @@ abstract final class ObjectModifier {
       final key = e[id];
       map[key] = _n(e, map[key] ?? {}, normalizer);
     }
+
     return map.values.toList();
   }
 
@@ -31,6 +45,7 @@ abstract final class ObjectModifier {
     dynamic b,
     NonEncodableObjectNormalizer? normalizer,
   ) {
+    if (b == null) return a;
     if (a == null) return b;
     if (a is num || a is bool || a is String) return a;
     if (a is Map && b is Map) {
@@ -41,8 +56,12 @@ abstract final class ObjectModifier {
       }).whereType<MapEntry>();
       return Map.fromEntries(x);
     }
-    if (a is List && b is List) return _mergeLists(b, a, normalizer);
-    return normalizer?.call(a, b);
+
+    if (a is List && b is List) {
+      return _mergeLists(b, a, normalizer);
+    }
+
+    return normalizer?.call(a, b) ?? a;
   }
 
   static Map mergeMap(
